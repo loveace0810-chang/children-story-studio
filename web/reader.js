@@ -133,27 +133,54 @@ function read(i, autoplay = false) {
 }
 
 // A story-specific search game. The demo and active rounds share the same page coordinates.
-function play(i) {
+function play(i, initiallyMuted = false) {
   const book = catalog.books[i]
-  const { area, tools } = frame('game', '找一找')
+  const { nav, area, tools } = frame('game', '找一找')
   const hint = node(tools, 'strong')
   hint.setAttribute('aria-live', 'polite')
   const progress = node(tools, 'output')
+  const speech = new Audio()
+  let muted = initiallyMuted, timer
+  function speak() {
+    speech.pause()
+    const clip = book.find[index]?.voice
+    if (!muted && clip) {
+      speech.src = i + '/' + clip
+      speech.play().catch(() => {})
+    }
+  }
+  if (book.find.some(t => t.voice)) {
+    const sound = button(nav, muted ? '靜音' : '聲音', () => {
+      muted = !muted
+      sound.textContent = muted ? '靜音' : '聲音'
+      speak()
+    })
+  }
+  cleanup = () => { clearTimeout(timer); speech.pause() }
   let index = 0
   const action = button(tools, '開始遊戲', () => {
-    if (index === book.find.length) return play(i)
+    if (index === book.find.length) return play(i, muted)
     show(false)
   })
   function show(demo) {
     const target = book.find[index]
-    area.replaceChildren()
-    const paper = node(area, 'div')
+    cleanup()
+    const paper = area.firstElementChild || node(area, 'div')
+    paper.querySelector('button')?.remove()
     paper.style.setProperty('--ratio', 1 / book.ratio)
-    picture(paper, i + '/' + target.page, book.title)
-    const hit = button(paper, '', () => {
+    if (paper.dataset.page !== String(target.page)) {
+      paper.replaceChildren()
+      picture(paper, i + '/' + target.page, book.title)
+      paper.dataset.page = target.page
+    }
+    speak()
+    const hit = button(paper, '', event => {
+      event.stopPropagation()
       if (demo) return
       index++
       if (index < book.find.length) return show(false)
+      cleanup()
+      paper.onclick = null
       hit.remove()
       hint.textContent = '全部找到了！'
       progress.textContent = index + ' / ' + index
@@ -167,8 +194,12 @@ function play(i) {
     hint.textContent = (demo ? '示範　點一下' : '找一找　') + target.name
     progress.textContent = index + ' / ' + book.find.length
     action.hidden = !demo
+    let misses = 0
+    if (!demo) timer = setTimeout(() => hit.classList.add('cue'), 8000)
     paper.onclick = e => {
-      if (e.target !== hit) hit.classList.add('cue')
+      if (e.target === hit || demo) return
+      if (++misses >= 2) hit.classList.add('cue')
+      else speak()
     }
   }
   show(true)

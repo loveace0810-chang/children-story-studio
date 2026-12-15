@@ -39,7 +39,15 @@ def options(base, data):
                 or not isinstance(t.get("name"), str) or not t["name"].strip()
                 or not all(type(t.get(k)) in (int, float) and 0 <= t[k] <= 100 for k in ("x", "y"))):
             raise ValueError("Each find target needs name, page and x/y percentages in 0..100")
-        clean.append({k: t[k] for k in ("page", "name", "x", "y")})
+        item = {k: t[k] for k in ("page", "name", "x", "y")}
+        if "voice" in t:
+            if not isinstance(t["voice"], str):
+                raise ValueError("Expected an MP3 path for find.voice")
+            clip = (base / t["voice"]).resolve()
+            if not clip.is_relative_to(base) or not clip.is_file() or clip.suffix.lower() != ".mp3":
+                raise ValueError("Missing or invalid project MP3 for find.voice")
+            item["voice"] = f"find-{len(clean)}.mp3"
+        clean.append(item)
     return clean, path if sound else None
 
 
@@ -101,6 +109,9 @@ def export_site(projects, out, title, build_pdf):
             dest.mkdir()
             book = dict(title=data["title"], author=data["author"], last=len(data["pages"]) + 1,
                         ratio=render_pages(proofs, dest, data), find=targets)
+            for target, original in zip(targets, data.get("web", {}).get("find", [])):
+                if "voice" in target:
+                    shutil.copyfile(base / original["voice"], dest / target["voice"])
             if audio:
                 shutil.copyfile(audio, dest / "story.mp3")
                 book["starts"] = data["web"]["starts"]

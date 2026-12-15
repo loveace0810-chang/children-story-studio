@@ -109,6 +109,8 @@ Optional top-level project settings for **eight interior pages**:
 
 Use a complete MP3 with strictly increasing page starts in seconds including both covers, starting at zero (26 entries for 24 interior pages). Omit both audio fields for silent reading. Each optional find target uses the page number (front cover 0, first interior 1) and center percentages from the trimmed page's top left. The first target doubles as a demo. Other game types require custom development. Check rights and privacy before uploading only the exported contents, including font notices, to a static host. The exporter never uploads files.
 
+Each item in `web.find` accepts an optional `"voice": "audio/hint-01.mp3"` inside the project. The clip loads on that target and replays on the first miss. A second miss or eight seconds reveals a hint. Players can mute prompts. Only selected clips are exported. The website needs no API key.
+
 ## License
 
 The generic code and documentation in this repository use the [MIT License](LICENSE). The bundled font has separate terms listed in [Third-party notices](THIRD_PARTY_NOTICES.md). This toolkit does not change ownership of stories, images, or audio that you create with it.

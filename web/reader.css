@@ -1,7 +1,7 @@
 @font-face{font-family:Reading;src:url(reading.woff);unicode-range:U+3400-9FFF;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;color:#254642;background:#fff6e5;font:clamp(16px,2.4vmin,21px)/1.5 Reading,sans-serif;text-align:center}
-button{font:inherit;background:#106762;color:white;border:0;border-radius:24px;padding:6px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button{font:inherit;background:#126d68;color:white;border:0;border-radius:24px;padding:6px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.45}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:4px solid #ec8336}
@@ -16,7 +16,10 @@ article div,nav,footer{display:flex;justify-content:center;align-items:center;ga
 article div{margin-top:14px}
 article div button{padding:5px 9px}
 article button:nth-child(2){background:#e1f4ee;color:#145650}
-article button:last-child:not(:first-child){background:#ffdc91;color:#583708}
+nav button:first-child{background:#ffca47;color:#583708}
+nav button:not(:first-child){background:#fff;color:#254642}
+.game footer{height:clamp(108px,18dvh,150px);overflow:auto;align-content:safe center}
+.game footer strong{overflow-wrap:anywhere}
 main:not(.shelf){height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 nav,footer{padding:8px;font-size:clamp(14px,2.2vmin,19px)}
 nav strong{max-width:100%;overflow-wrap:anywhere}
@@ -28,14 +31,15 @@ main.zoom section div{width:min(160cqw,calc(160cqh * var(--ratio)));margin:auto}
 .game section button{position:absolute;translate:-50% -50%;width:max(44px,14%);aspect-ratio:1;border-radius:50%;background:transparent;padding:0}
 .game section .cue{border:4px solid white;background:#00ad9d55;box-shadow:0 0 0 4px #0c665e}
 @media(prefers-reduced-motion:no-preference){
- .cue{animation:tap .9s ease-in-out infinite alternate}
- @keyframes tap{to{scale:.78}}
+ .game section .cue::after{content:"";position:absolute;inset:-6px;border:3px solid #fff;border-radius:50%;pointer-events:none;animation:tap .9s ease-in-out infinite alternate}
+ @keyframes tap{to{scale:1.22;opacity:.35}}
  .reader:not(.zoom) section div{animation:turn .24s ease-out}
  @keyframes turn{from{opacity:.6;transform:perspective(900px) rotateY(-12deg)}}
 }
 @media(orientation:landscape) and (min-width:540px){
  main:not(.shelf){grid-template-rows:100%;grid-template-columns:clamp(104px,14vw,175px) minmax(0,1fr) clamp(104px,14vw,175px)}
  nav,footer{flex-flow:column nowrap;gap:clamp(10px,4dvh,28px);overflow:auto;justify-content:safe center}
+ .game footer{height:auto}
  nav button,footer button{padding:5px;width:100%;flex:none}
 }
 @media(orientation:landscape) and (max-height:400px),(max-width:540px){nav strong{display:none}}

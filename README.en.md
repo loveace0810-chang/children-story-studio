@@ -90,6 +90,25 @@ python story_studio.py video projects/my-story/project.json
 
 The output is `projects/my-story/build/video/story.mp4` and `story.srt`. Each recording currently yields one subtitle cue. Listen through and refine the timing before uploading. Follow the voice provider's terms and confirm rights to your story, artwork, and sound.
 
+## Web bookshelf and games
+
+Reinstall requirements after updating. See the [website skill](.agents/skills/story-website/SKILL.md) and [minigame skill](.agents/skills/story-minigames/SKILL.md) for reader QA, touch controls and story-specific gameplay.
+
+```sh
+python story_studio.py web projects/my-story/project.json --title "My bookshelf" --out projects/build/site
+```
+
+Pass additional project JSON paths before the options for multiple books. Use a new or empty output directory. Open its index.html to test the cover shelf, page turns, spreads and zoom. The exporter renders trimmed WebP pages from the book PDFs. For a continuous spread, split a landscape master at the trim line, then add bleed to each half.
+
+Optional top-level project settings for **eight interior pages**:
+
+```json
+{"web":{"audio":"audio/story.mp3","starts":[0,4,9,14,18,23,29,35,40,46],
+        "find":[{"page":2,"name":"小花","x":35,"y":62}]}}
+```
+
+Use a complete MP3 with strictly increasing page starts in seconds including both covers, starting at zero (26 entries for 24 interior pages). Omit both audio fields for silent reading. Each optional find target uses the page number (front cover 0, first interior 1) and center percentages from the trimmed page's top left. The first target doubles as a demo. Other game types require custom development. Check rights and privacy before uploading only the exported contents, including font notices, to a static host. The exporter never uploads files.
+
 ## License
 
 The generic code and documentation in this repository use the [MIT License](LICENSE). The bundled font has separate terms listed in [Third-party notices](THIRD_PARTY_NOTICES.md). This toolkit does not change ownership of stories, images, or audio that you create with it.

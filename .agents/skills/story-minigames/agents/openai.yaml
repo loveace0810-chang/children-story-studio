@@ -1,0 +1,4 @@
+interface:
+  display_name: "繪本故事小遊戲"
+  short_description: "設計兒童繪本網頁小遊戲，實作操作示範並驗收手機與平板觸控"
+  default_prompt: "使用 $story-minigames 將故事情節做成孩子看得懂操作的小遊戲。"

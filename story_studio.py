@@ -205,16 +205,24 @@ def build_video(base: Path, data: dict, out: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build a Traditional Chinese picture book and narrated video")
+    parser = argparse.ArgumentParser(description="Build a picture book, narrated video or interactive bookshelf")
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init", help="Create a blank project with 24 interior pages")
     init.add_argument("folder", type=Path)
+    web = sub.add_parser("web", help="Export a static bookshelf with optional narration and games")
+    web.add_argument("projects", type=Path, nargs="+")
+    web.add_argument("--out", type=Path, required=True, help="New or empty site directory")
+    web.add_argument("--title", default="我的故事集")
     for command in ("check", "book", "video"):
         command_parser = sub.add_parser(command)
         command_parser.add_argument("project", type=Path, help="Path to project.json")
         if command != "check":
             command_parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.command == "web":
+        from story_web import export_site
+        export_site([load_project(p) for p in args.projects], args.out, args.title, build_pdf)
+        return
     if args.command == "init":
         init_project(args.folder)
         return

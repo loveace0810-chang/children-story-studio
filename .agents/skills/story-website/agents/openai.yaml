@@ -1,0 +1,4 @@
+interface:
+  display_name: "故事集網站"
+  short_description: "建立注音繪本書架，檢查跨頁、手機直橫版和有聲書自動翻頁"
+  default_prompt: "使用 $story-website 將我的繪本專案建成可閱讀和聆聽的網站。"
